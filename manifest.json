@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "WebTrack",
+  "version": "1.0.0",
+  "description": "Track your website usage and set daily time limits.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "icons": {
+    "16": "icons/stopwatch.png",
+    "48": "icons/stopwatch.png",
+    "128": "icons/stopwatch.png"
+  },
+  "background": {
+    "service_worker": "background/tracker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "WebTrack"
+  }
+}

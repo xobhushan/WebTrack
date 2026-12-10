@@ -1,0 +1,137 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 350px;
+    min-height: 400px;
+    background: #10121a;
+    color: #ffffff;
+    font-family: "Segoe UI", sans-serif;
+}
+
+.container {
+    padding: 22px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+.status {
+    font-size: 11px;
+    color: #4ade80;
+}
+
+.summary {
+    background: #1c2030;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.summary p {
+    color: #a1a1aa;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.summary h2 {
+    font-size: 30px;
+    color: #8b9cff;
+}
+
+.websites h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+#website-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.website-item {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+}
+
+.website-name {
+    color: #d4d4d8;
+    max-width: 210px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.website-time {
+    color: #a5b4fc;
+    font-weight: 600;
+}
+
+#dashboard-btn {
+    width: 100%;
+    margin-top: 25px;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #6577e8;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#dashboard-btn:hover {
+    background: #5365d5;
+}
+
+.limit-info {
+    width: 100%;
+    margin-top: 9px;
+}
+
+.remaining-time {
+    font-size: 12px;
+    color: #a5b4fc;
+    margin: 0 0 7px;
+}
+
+.limit-progress-track {
+    width: 100%;
+    height: 6px;
+    background: #303447;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.limit-progress-bar {
+    height: 100%;
+    background: #8293ff;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+
+.limit-progress-bar.limit-reached {
+    background: #ef6464;
+}
+
+.limit-used {
+    font-size: 11px;
+    color: #9296a5;
+    margin: 6px 0 0;
+}

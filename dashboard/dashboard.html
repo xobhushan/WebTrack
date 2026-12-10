@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebTrack Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <aside class="sidebar">
+            <h2 class="logo">WebTrack<span>.</span></h2>
+
+            <nav>
+                <a href="#" class="active">Overview</a>
+                <a href="#website-section">Websites</a>
+                <a href="#privacy-section">Privacy</a>
+                <a href="#settings-section">Time Limits</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>WebTrack v1.0</p>
+                <span>Private by design.</span>
+            </div>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Overview</h1>
+                    <p>Your browsing activity at a glance.</p>
+                </div>
+
+                <div class="date-control">
+                    <label for="date-picker">Select date</label>
+                    <input type="date" id="date-picker">
+                    <div class="period-selector">
+                        <button class="period-btn active" data-period="today">Today</button>
+                         <button class="period-btn" data-period="7">7 Days</button>
+                         <button class="period-btn" data-period="30">30 Days</button>
+                    </div> 
+                </div>
+            </header>
+
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total browsing time</p>
+                    <h2 id="total-time">Loading...</h2>
+                    <span>Selected day</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Websites visited</p>
+                    <h2 id="website-count">0</h2>
+                    <span>Unique domains</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Most visited website</p>
+                    <h2 id="top-website">--</h2>
+                    <span id="top-website-time">No activity</span>
+                </div>
+
+            </section>
+
+            <section class="weekly-summary">
+                <h2>Weekly Summary</h2>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <p>Total This Week</p>
+                        <h3 id="weekly-total">Loading...</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Daily Average</p>
+                        <h3 id="daily-average">Loading...</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Top Website This Week</p>
+                        <h3 id="weekly-top-website">Loading...</h3>
+                    </div>
+
+                    <div class="stat-card">
+                        <p>Previous Week</p>
+                        <h3 id="previous-week-total">Loading...</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <div class="section-heading">
+                    <h2>Website Usage</h2>
+                    <p>Time spent on each website</p>
+                </div>
+
+                <div id="usage-chart">
+                    Chart coming soon
+                </div>
+            </section>
+
+            <section class="chart-section">
+                <div class="section-heading">
+                    <h2>Daily Usage Trend</h2>
+                    <p>Your total browsing time per day</p>
+                </div>
+
+                <div id="daily-chart">
+                    <canvas id="dailyUsageChart"></canvas>
+                </div>
+            </section>
+
+            <section class="website-section" id="website-section">
+                <div class="section-heading">
+                    <h2>All Websites</h2>
+                    <p>Your browsing activity</p>
+                </div>
+
+                <div id="website-table">
+                    Loading websites...
+                </div>
+            </section>
+
+            <section class="privacy-section" id="privacy-section">
+                <div class="section-heading">
+                    <h2>Privacy & Data</h2>
+                    <p>Your browsing data stays on your device.</p>
+                </div>
+
+                <button id="clear-today">Clear selected day's data</button>
+                <button id="clear-all">Clear all data</button>
+            </section>
+
+            <section class="settings-section" id="settings-section">
+                <div class="section-heading">
+                    <h2>Website Time Limits</h2>
+                    <p>Set your own daily time limits for individual websites.</p>
+                </div>
+
+                <div class="limit-form">
+                    <div>
+                        <label for="limit-domain">Website domain</label>
+                        <input
+                            type="text"
+                            id="limit-domain"
+                            placeholder="youtube.com"
+                        >
+                    </div>
+                    <div>
+                        <label for="limit-hours">Daily limit (hours)</label>
+                            <input
+                            type="number"
+                            id="limit-hours"
+                            min="0"
+                            max="24"
+                            value="0"
+                            >
+                    </div>
+                    <div>
+                        <label for="limit-minutes">Daily limit (minutes)</label>
+                        <input
+                            type="number"
+                            id="limit-minutes"
+                            min="0"
+                            max="59"
+                            value="30"
+                        >
+                    </div>
+
+                    <button id="add-limit-btn">Add Time Limit</button>
+                 </div>
+
+                <div id="limit-list">
+                    No website limits configured.
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../lib/chart.umd.min.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
